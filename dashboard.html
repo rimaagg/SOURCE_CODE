@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Source Code Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">Source Code Management System</div>
+    <ul>
+      <li><a onclick="loadSection('home')">Dashboard</a></li>
+      <li><a onclick="loadSection('users')">Users</a></li>
+      <li><a onclick="loadSection('form')">Form</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content" id="mainContent">
+    <header>
+      <div class="header-left">
+        <button class="toggle-btn" id="toggleBtn">&#9776;</button>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="user-info" id="userInfo"></div>
+    </header>
+
+    <div class="content-body" id="contentBody">
+      <p>Welcome to the Source Code Management System dashboard.</p>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Source Code Management System. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const user = localStorage.getItem("loggedInUser") || "Guest";
+    document.getElementById("userInfo").textContent = "Logged in: " + user;
+
+    // Toggle sidebar
+    const toggleBtn = document.getElementById("toggleBtn");
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+      mainContent.classList.toggle("collapsed");
+    });
+
+    function loadSection(section) {
+      const content = document.getElementById("contentBody");
+      const title   = document.getElementById("pageTitle");
+
+      if(section === "form") {
+        title.textContent = "Form";
+        content.innerHTML = `
+          <div class="form-card">
+            <div class="form-header">
+              <h2>सफ्टवेयर विवरण फारम</h2>
+            </div>
+            <form id="softwareForm">
+              <div class="form-group">
+                <label>सफ्टवेयरको नाम</label>
+                <input type="text" required>
+              </div>
+              <div class="form-group">
+                <label>सफ्टवेयरको प्रयोजन / कार्य</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>प्रयोग गर्ने विभाग</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>सफ्टवेयर निर्माण गर्ने संस्था / कम्पनी</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>स्वीकृत तह</label>
+                <input type="text">
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label>स्वीकृत मिति</label>
+                  <input type="text" class="date-field" placeholder="YYYY-MM-DD">
+                </div>
+                <div>
+                  <label>Calendar</label>
+                  <select><option>AD</option><option>BS</option></select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label>संचालनमा आएको मिति</label>
+                  <input type="text" class="date-field" placeholder="YYYY-MM-DD">
+                </div>
+                <div>
+                  <label>Calendar</label>
+                  <select><option>AD</option><option>BS</option></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>खरिद रकम</label>
+                <input type="number">
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label>नविकरण मिति</label>
+                  <input type="text" class="date-field" placeholder="YYYY-MM-DD">
+                </div>
+                <div>
+                  <label>Calendar</label>
+                  <select><option>AD</option><option>BS</option></select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label>समाप्त हुने मिति (यदि भएमा)</label>
+                  <input type="text" class="date-field" placeholder="YYYY-MM-DD">
+                </div>
+                <div>
+                  <label>Calendar</label>
+                  <select><option>AD</option><option>BS</option></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>सफ्टवेयर समर्थनको लागि जिम्मेवार विभाग / कम्पनी</label>
+                <input type="text">
+              </div>
+
+              <label>सफ्टवेयरका विद्यमान अवस्था</label>
+              <div class="checkbox-group">
+                <label><input type="checkbox"> निर्माण भैरहेको</label>
+                <label><input type="checkbox"> आशिंक संचालन</label>
+                <label><input type="checkbox"> पूर्ण संचालन</label>
+                <label><input type="checkbox"> संचालन नभएको</label>
+              </div>
+
+              <h3>वार्षिक मर्मत सम्बन्धि (AMC)</h3>
+              <div class="form-group"><label>संस्था / कम्पनी</label><input type="text"></div>
+
+              <div class="form-row">
+                <div><label>तिरेको पछिल्लो मिति</label><input type="text" class="date-field" placeholder="YYYY-MM-DD"></div>
+                <div><label>Calendar</label><select><option>AD</option><option>BS</option></select></div>
+              </div>
+              <div class="form-row">
+                <div><label>तिर्नुपर्ने मिति</label><input type="text" class="date-field" placeholder="YYYY-MM-DD"></div>
+                <div><label>Calendar</label><select><option>AD</option><option>BS</option></select></div>
+              </div>
+
+              <div class="form-group"><label>CBS संग एकीकृत?</label>
+                <select><option>--छान्नुहोस्--</option><option>हो</option><option>छैन</option></select>
+              </div>
+
+              <div class="form-group"><label>USED/Allocated Space in Server (GB)</label><input type="text"></div>
+              <div class="form-group"><label>सुरक्षाका लागि अपनाइएका कार्यहरू</label><textarea></textarea></div>
+              <div class="form-group"><label>कैफियत</label><textarea></textarea></div>
+
+              <button type="submit">सबमिट गर्नुहोस्</button>
+            </form>
+          </div>
+
+          <div id="popup-message" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#26486c;color:#fff;padding:20px 35px;border-radius:8px;z-index:9999;">
+            Form has been submitted successfully!
+          </div>
+        `;
+
+        setTimeout(() => {
+          const dateFields = document.querySelectorAll('.date-field');
+          dateFields.forEach(field => {
+            field.addEventListener('input', function() {
+              let value = this.value.replace(/\D/g,''); 
+              if(value.length > 8) value = value.slice(0,8);
+
+              let year = value.slice(0,4);
+              let month = value.slice(4,6);
+              let day = value.slice(6,8);
+
+              if(month.length === 2){
+                let m = parseInt(month);
+                if(m > 12) month = "12";
+                if(m === 0) month = "01";
+              }
+
+              if(day.length === 2){
+                let d = parseInt(day);
+                if(d > 32) day = "32";
+                if(d === 0) day = "01";
+              }
+
+              let formatted = year;
+              if(month) formatted += '-' + month;
+              if(day) formatted += '-' + day;
+              this.value = formatted;
+            });
+          });
+
+          document.getElementById("softwareForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            const popup = document.getElementById("popup-message");
+            popup.style.display = "block";
+            setTimeout(() => {
+              popup.style.display = "none";
+              this.reset();
+            }, 2000);
+          });
+        }, 100);
+
+      } else if(section === "users") {
+        title.textContent = "Users";
+        content.innerHTML = "<h2>Users Section</h2><p>Manage users here.</p>";
+      } else {
+        title.textContent = "Dashboard";
+        content.innerHTML = "<p>Welcome to the Source Code Management System dashboard.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
